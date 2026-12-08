@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ML Model Evaluation Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Machine Learning Dashboard</h1>
+
+    <p>Random Forest Classification | Iris Dataset</p>
+
+    <button id="runBtn" onclick="runEvaluation()">
+        Run Model Evaluation
+    </button>
+
+</header>
+
+
+<div class="container">
+
+    <div id="status">
+        Click the button to evaluate the model.
+    </div>
+
+
+    <!-- DATASET INFORMATION -->
+
+    <h2>Dataset Information</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Samples</h3>
+            <p id="samples">-</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Features</h3>
+            <p id="features">-</p>
+        </div>
+
+        <div class="card">
+            <h3>Training Samples</h3>
+            <p id="training">-</p>
+        </div>
+
+        <div class="card">
+            <h3>Testing Samples</h3>
+            <p id="testing">-</p>
+        </div>
+
+    </div>
+
+
+    <!-- EVALUATION METRICS -->
+
+    <h2>Evaluation Metrics</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Accuracy</h3>
+            <p id="accuracy">-</p>
+        </div>
+
+        <div class="card">
+            <h3>Precision</h3>
+            <p id="precision">-</p>
+        </div>
+
+        <div class="card">
+            <h3>Recall</h3>
+            <p id="recall">-</p>
+        </div>
+
+        <div class="card">
+            <h3>F1 Score</h3>
+            <p id="f1">-</p>
+        </div>
+
+        <div class="card">
+            <h3>ROC-AUC</h3>
+            <p id="roc">-</p>
+        </div>
+
+    </div>
+
+
+    <!-- ACCURACY CHART -->
+
+    <h2>Baseline vs Tuned Model</h2>
+
+    <div class="chart-box">
+
+        <canvas id="accuracyChart"></canvas>
+
+        <p id="improvement"></p>
+
+    </div>
+
+
+    <!-- CONFUSION MATRIX -->
+
+    <h2>Confusion Matrix</h2>
+
+    <div class="chart-box">
+
+        <canvas id="matrixChart"></canvas>
+
+    </div>
+
+
+    <!-- BEST PARAMETERS -->
+
+    <h2>Best Hyperparameters</h2>
+
+    <div class="chart-box">
+
+        <pre id="parameters">
+            Waiting for results...
+        </pre>
+
+        <p id="cvScore"></p>
+
+    </div>
+
+
+    <!-- CLASSIFICATION REPORT -->
+
+    <h2>Classification Report</h2>
+
+    <div class="chart-box">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Class</th>
+
+                    <th>Precision</th>
+
+                    <th>Recall</th>
+
+                    <th>F1 Score</th>
+
+                    <th>Support</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="reportBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

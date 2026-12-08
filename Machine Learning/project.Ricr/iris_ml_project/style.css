@@ -1,0 +1,251 @@
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #f1f5f9;
+
+    color: #1e293b;
+
+}
+
+
+header {
+
+    background: linear-gradient(
+        120deg,
+        #14213d,
+        #245b91
+    );
+
+    color: white;
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+}
+
+
+header h1 {
+
+    font-size: 35px;
+
+    margin-bottom: 10px;
+
+}
+
+
+header p {
+
+    margin-bottom: 20px;
+
+}
+
+
+button {
+
+    background: #16a085;
+
+    color: white;
+
+    border: none;
+
+    padding: 14px 25px;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+}
+
+
+button:hover {
+
+    background: #117864;
+
+}
+
+
+.container {
+
+    width: 90%;
+
+    max-width: 1150px;
+
+    margin: 30px auto;
+
+}
+
+
+h2 {
+
+    margin: 30px 0 15px;
+
+}
+
+
+#status {
+
+    background: #dbeafe;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+
+    gap: 15px;
+
+}
+
+
+.card {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    box-shadow: 0 3px 10px #00000010;
+
+}
+
+
+.card h3 {
+
+    font-size: 15px;
+
+    color: #64748b;
+
+    margin-bottom: 15px;
+
+}
+
+
+.card p {
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    color: #16a085;
+
+}
+
+
+.chart-box {
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    margin-top: 15px;
+
+    box-shadow: 0 3px 10px #00000010;
+
+}
+
+
+canvas {
+
+    max-height: 350px;
+
+}
+
+
+pre {
+
+    background: #f1f5f9;
+
+    padding: 20px;
+
+    border-radius: 8px;
+
+    line-height: 1.8;
+
+}
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+th, td {
+
+    padding: 14px;
+
+    border-bottom: 1px solid #ddd;
+
+    text-align: center;
+
+}
+
+
+th {
+
+    background: #e2e8f0;
+
+}
+
+
+#improvement {
+
+    margin-top: 20px;
+
+    font-weight: bold;
+
+    color: #16a085;
+
+}
+
+
+@media(max-width: 600px) {
+
+    header h1 {
+
+        font-size: 25px;
+
+    }
+
+    .container {
+
+        width: 95%;
+
+    }
+
+}
