@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Action CNN Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-inner">
+            <div>
+                <p class="eyebrow">PyTorch CNN &bull; Image Classification</p>
+                <h1>Sports Action Classifier</h1>
+                <p class="subtitle">
+                    Classify still images into <strong>Running</strong>, <strong>Riding Bike</strong>,
+                    and <strong>Riding Horse</strong> with multi-seed training, evaluation curves, and live inference.
+                </p>
+            </div>
+            <div class="status-pills" aria-live="polite">
+                <span class="pill" id="devicePill">Device: checking...</span>
+                <span class="pill" id="dataPill">Dataset: checking...</span>
+                <span class="pill" id="modelPill">Model: checking...</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- LIVE IMAGE PREDICTION -->
+        <section class="panel" aria-labelledby="predict-heading">
+            <div class="panel-head">
+                <div>
+                    <h2 id="predict-heading">Classify Your Own Image</h2>
+                    <p class="muted">Upload a JPEG or PNG photo to predict the sports action using the trained model.</p>
+                </div>
+            </div>
+
+            <div class="predict-grid">
+                <div>
+                    <label class="dropzone" id="dropzone" for="imageInput" tabindex="0">
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <img id="previewImg" class="preview-img" alt="Selected upload preview" hidden>
+                        <div id="dropzonePrompt" class="dropzone-prompt">
+                            <span class="dropzone-title">Click to choose an image or drag &amp; drop</span>
+                            <span class="dropzone-hint">Supports JPG, PNG, WEBP (max 16 MB)</span>
+                        </div>
+                    </label>
+                    <div class="actions-row">
+                        <button type="button" class="btn btn-primary" id="predictBtn" disabled>
+                            Classify Image
+                        </button>
+                        <button type="button" class="btn btn-ghost" id="clearImgBtn" hidden>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-card" id="predictResult" aria-live="polite">
+                    <p class="muted" id="predictPlaceholder">
+                        Train a model (or load a saved checkpoint) and upload an image to see class probabilities.
+                    </p>
+                    <div id="predictOutput" hidden>
+                        <div class="pred-header">
+                            <span class="muted">Predicted Action</span>
+                            <span class="pred-badge" id="predLabel">-</span>
+                        </div>
+                        <p class="pred-conf">Confidence: <strong id="predConf">-</strong></p>
+                        <div class="prob-list" id="probList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRAINING & CONTROLS -->
+        <section class="panel" aria-labelledby="train-heading">
+            <div class="panel-head">
+                <div>
+                    <h2 id="train-heading">Model Training &amp; Evaluation</h2>
+                    <p class="muted">Download the balanced dataset, configure hyperparameters, and train across random seeds.</p>
+                </div>
+                <button type="button" class="btn btn-secondary" id="downloadBtn">
+                    Download Dataset
+                </button>
+            </div>
+
+            <form id="trainForm" class="controls-grid">
+                <div class="field">
+                    <label for="modelType">Architecture</label>
+                    <select id="modelType" name="model_type">
+                        <option value="cnn">Custom CNN (4-block Net)</option>
+                        <option value="resnet18">ResNet-18 (Transfer Learning)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="epochsInput">Epochs</label>
+                    <input type="number" id="epochsInput" name="epochs" min="1" max="100" value="25" required>
+                </div>
+
+                <div class="field">
+                    <label for="lrInput">Learning Rate</label>
+                    <input type="number" id="lrInput" name="lr" step="0.0001" min="0.00001" max="0.1" value="0.003" required>
+                </div>
+
+                <div class="field">
+                    <label for="seedsInput">Seeds (comma-separated)</label>
+                    <input type="text" id="seedsInput" name="seeds" value="0, 1, 2" required>
+                </div>
+
+                <div class="field field-action">
+                    <button type="submit" class="btn btn-primary" id="trainBtn">
+                        Train &amp; Evaluate
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- METRICS & EVALUATION -->
+        <section id="metricsSection" class="results-stack" hidden>
+            <div class="cards-grid">
+                <article class="kpi-card">
+                    <h3>Best Val Accuracy</h3>
+                    <p id="kpiValAcc">-</p>
+                    <span class="kpi-sub" id="kpiBestSeed">-</span>
+                </article>
+                <article class="kpi-card">
+                    <h3>Best Test Accuracy</h3>
+                    <p id="kpiBestTest">-</p>
+                    <span class="kpi-sub" id="kpiDatasetSplit">-</span>
+                </article>
+                <article class="kpi-card">
+                    <h3>Mean Test Accuracy</h3>
+                    <p id="kpiMeanTest">-</p>
+                    <span class="kpi-sub" id="kpiChance">-</span>
+                </article>
+                <article class="kpi-card">
+                    <h3>Training Time</h3>
+                    <p id="kpiElapsed">-</p>
+                    <span class="kpi-sub" id="kpiModelMeta">-</span>
+                </article>
+            </div>
+
+            <div class="charts-grid">
+                <section class="panel">
+                    <h2>Training &amp; Validation Loss</h2>
+                    <div id="lossChart" class="svg-chart"></div>
+                </section>
+                <section class="panel">
+                    <h2>Training &amp; Validation Accuracy</h2>
+                    <div id="accChart" class="svg-chart"></div>
+                </section>
+            </div>
+
+            <div class="charts-grid">
+                <section class="panel">
+                    <h2>Confusion Matrix (Unseen Test Set)</h2>
+                    <div class="table-wrap" id="confusionMatrixWrap"></div>
+                </section>
+                <section class="panel">
+                    <h2>Per-Class Metrics</h2>
+                    <div class="table-wrap" id="perClassWrap"></div>
+                </section>
+            </div>
+
+            <section class="panel">
+                <h2>Seed Run Breakdown</h2>
+                <div class="table-wrap" id="seedRunsWrap"></div>
+            </section>
+
+            <section class="panel">
+                <h2>Predictions on Unseen Test Images</h2>
+                <div class="gallery-grid" id="sampleGallery"></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
