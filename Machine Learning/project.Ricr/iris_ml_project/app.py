@@ -21,7 +21,7 @@ from sklearn.metrics import (
     roc_auc_score
 )
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='.', static_folder='.', static_url_path='/static')
 
 
 # =====================================
